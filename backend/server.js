@@ -14,17 +14,13 @@ app.use(cookieParser())
 
 app.use(cors({
     origin: process.env.CLIENT_URL,
-    credentials: true
-})
-)
+    credentials: true,
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({extended:true}))
 
-app.get('/', (req, res)=>{
-    res.status(200).send("<h1>Welcome to Login&SignUp</h1>")
-})
-
-app.use('/api/auth', router);
+app.use('/user', router);
 
 const PORT = process.env.PORT;
 

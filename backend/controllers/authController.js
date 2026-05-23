@@ -29,6 +29,7 @@ export const register = async (req, res)=>{
 export const login = async (req, res)=>{
     try {
         const {email, password} = req.body;
+        console.log(email)
 
     if(!email || !password){
        return res.status(400).json({message: "All field required"})
