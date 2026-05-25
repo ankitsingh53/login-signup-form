@@ -4,11 +4,24 @@ import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
-// import IconButton from '@mui/material/IconButton';
-// import MenuIcon from '@mui/icons-material/Menu';
-// import { Link } from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
-const NavBar = () => {
+
+const NavBar = ({user, setUser}) => {
+  const navigate = useNavigate();
+
+  const handleLogout = async()=>{
+    try {
+      
+     const getData = await axios.post("/user/logout");
+     console.log(getData)
+     setUser("")
+       navigate('/')
+    } catch (error) {
+      console.log(error)
+    }
+  }
   return (
     <>
       <Box sx={{ flexGrow: 1, color: "white", width: '100%', margin: 0 }}>
@@ -19,12 +32,21 @@ const NavBar = () => {
                 Home
               </Link>
             </Typography>
+            {user ? 
+            (<Button onClick={handleLogout} color="inherit" sx={{backgroundColor: 'red'}}>
+              Logout
+            </Button>) : 
+            
+            (<Box>
             <Button color="inherit" href="/register">
               Register
             </Button>
             <Button color="inherit" href="/login">
               Login
             </Button>
+            </Box>)
+            }
+            
           </Toolbar>
         </AppBar>
       </Box>

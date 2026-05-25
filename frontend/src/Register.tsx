@@ -5,8 +5,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 
-const Register = () => {
-  const [user, setUser] = useState(null);
+const Register = ({setUser}) => {
   const [error, setError] = useState("")
   const [data, setData] = useState({
     name: "",
@@ -24,8 +23,9 @@ const Register = () => {
     e.preventDefault();
       try {
         const getData = await axios.post("/user/register", data);
-        setUser(getData.data);
-        navigate('/')
+        console.log(getData)
+        setUser("");
+        navigate('/login')
       } catch (err) {
         setError("Registration failed ")
       }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const Login = () => {
+const Login = ({setUser}) => {
   const [error, setError] = useState("")
   const [data, setData] = useState({
     email: "",
@@ -21,11 +21,11 @@ const Login = () => {
       try {
         const getData = await axios.post("/user/login", data);
         setUser(getData.data);
-        console.log(getData.data)
+        // console.log(getData)
         navigate('/')
 
       } catch (err) {
-        setError("Invalid name or password")
+        setError("Invalid email or password")
       }
   }
 
@@ -49,7 +49,7 @@ const Login = () => {
           >
             Login
           </Typography>
-        {error && <p>{error}</p>}
+        {error && <p style={{color: 'red'}}>{error}</p>}
       <Box
         component="form"
         sx={{ "& > :not(style)": { m: 1, width: 1 , marginTop: '20px'} }}
